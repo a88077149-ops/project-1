@@ -1,0 +1,16 @@
+{
+  "name": "findit-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FindIt AI - AI-Powered Lost & Found Platform",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "npm --prefix backend run start",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "seed": "npm --prefix backend run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

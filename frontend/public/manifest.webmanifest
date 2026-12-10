@@ -1,0 +1,17 @@
+{
+  "name": "FindIt AI — Intelligent Lost & Found",
+  "short_name": "FindIt AI",
+  "description": "Lost Something? AI Helps You Find It.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b132b",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
