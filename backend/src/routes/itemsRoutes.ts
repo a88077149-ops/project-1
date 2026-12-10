@@ -14,7 +14,9 @@ import { runItemAnalysisAgent } from '../agents/orchestrator.js';
 
 export const itemsRouter = Router();
 
-const UPLOAD_DIR = path.resolve(process.cwd(), 'uploads');
+const UPLOAD_DIR = process.env.VERCEL
+  ? '/tmp/uploads'
+  : path.resolve(process.cwd(), 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const upload = multer({

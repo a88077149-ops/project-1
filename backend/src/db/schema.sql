@@ -1,9 +1,5 @@
--- FindIt AI Production PostgreSQL Schema
--- Requires PostgreSQL 16+ with PostGIS and pgvector extensions
-
+-- FindIt AI Production PostgreSQL Schema (NeonDB Compatible)
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE EXTENSION IF NOT EXISTS "postgis";
-CREATE EXTENSION IF NOT EXISTS "vector";
 
 CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -50,12 +46,11 @@ CREATE TABLE IF NOT EXISTS lost_items (
   last_seen_at TIMESTAMPTZ NOT NULL,
   latitude DOUBLE PRECISION NOT NULL CHECK (latitude BETWEEN -90 AND 90),
   longitude DOUBLE PRECISION NOT NULL CHECK (longitude BETWEEN -180 AND 180),
-  location_geo GEOGRAPHY(POINT, 4326),
   location_name VARCHAR(255),
   contact_preference VARCHAR(40) NOT NULL DEFAULT 'in_app',
   reward_info VARCHAR(180),
   status VARCHAR(40) NOT NULL DEFAULT 'Report Submitted',
-  text_embedding vector(128),
+  text_embedding TEXT DEFAULT '[]',
   vision_tags JSONB DEFAULT '[]'::jsonb,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -77,12 +72,11 @@ CREATE TABLE IF NOT EXISTS found_items (
   found_at TIMESTAMPTZ NOT NULL,
   latitude DOUBLE PRECISION NOT NULL CHECK (latitude BETWEEN -90 AND 90),
   longitude DOUBLE PRECISION NOT NULL CHECK (longitude BETWEEN -180 AND 180),
-  location_geo GEOGRAPHY(POINT, 4326),
   location_name VARCHAR(255),
   custody_status VARCHAR(40) NOT NULL DEFAULT 'safely_stored' CHECK (custody_status IN ('safely_stored', 'handed_to_authority')),
   authority_details VARCHAR(255),
   status VARCHAR(40) NOT NULL DEFAULT 'Report Submitted',
-  text_embedding vector(128),
+  text_embedding TEXT DEFAULT '[]',
   vision_tags JSONB DEFAULT '[]'::jsonb,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -233,9 +227,7 @@ CREATE TABLE IF NOT EXISTS agent_executions (
 );
 
 CREATE INDEX IF NOT EXISTS idx_lost_items_category ON lost_items(category);
-CREATE INDEX IF NOT EXISTS idx_lost_items_geo ON lost_items USING GIST(location_geo);
 CREATE INDEX IF NOT EXISTS idx_found_items_category ON found_items(category);
-CREATE INDEX IF NOT EXISTS idx_found_items_geo ON found_items USING GIST(location_geo);
 CREATE INDEX IF NOT EXISTS idx_ai_matches_score ON ai_matches(confidence_score DESC);
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, is_read);
 CREATE INDEX IF NOT EXISTS idx_messages_recovery ON messages(recovery_id, created_at);

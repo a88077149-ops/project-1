@@ -44,7 +44,9 @@ export function createApp() {
   });
   app.use('/api/auth', authLimiter);
 
-  const uploadDir = path.resolve(process.cwd(), 'uploads');
+  const uploadDir = process.env.VERCEL
+    ? '/tmp/uploads'
+    : path.resolve(process.cwd(), 'uploads');
   fs.mkdirSync(uploadDir, { recursive: true });
   app.use('/uploads', express.static(uploadDir));
 
